@@ -41,13 +41,50 @@
             overflow-x: hidden;
         }
 
-        /* Animated Ambient Background */
+        /* Animated Ambient Background + Cyber IT Grid */
         .bg-orbs {
             position: fixed;
             inset: 0;
             z-index: -1;
             overflow: hidden;
             pointer-events: none;
+        }
+
+        .bg-orbs::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+            background-size: 46px 46px;
+            mask-image: radial-gradient(ellipse at 50% 35%, black 35%, transparent 80%);
+            -webkit-mask-image: radial-gradient(ellipse at 50% 35%, black 35%, transparent 80%);
+            animation: gridDrift 24s linear infinite;
+        }
+
+        @keyframes gridDrift {
+            0% { background-position: 0 0; }
+            100% { background-position: 46px 46px; }
+        }
+
+        .it-stack-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.65rem;
+            margin-top: 1.5rem;
+        }
+
+        .it-chip {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.74rem;
+            color: #38bdf8;
+            background: rgba(14, 165, 233, 0.08);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            padding: 0.3rem 0.75rem;
+            border-radius: 999px;
+            letter-spacing: 0.03em;
         }
 
         .orb {
@@ -539,29 +576,53 @@
         }
 
         /* Pricing Section */
-        .pricing-wrap {
-            max-width: 680px;
-            margin: 0 auto;
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.5rem;
+            align-items: stretch;
+        }
+
+        @media (max-width: 960px) {
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                max-width: 520px;
+                margin: 0 auto;
+            }
         }
 
         .pricing-card {
             position: relative;
-            background: linear-gradient(160deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.98));
-            border: 1.5px solid rgba(99, 102, 241, 0.55);
-            border-radius: 28px;
-            padding: 2.6rem 2.2rem;
+            background: linear-gradient(160deg, rgba(20, 29, 49, 0.92), rgba(10, 15, 29, 0.98));
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 2rem 1.65rem;
             text-align: center;
-            box-shadow: 0 30px 70px -20px rgba(79, 70, 229, 0.45);
+            box-shadow: var(--shadow);
             overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
-        .pricing-card::before {
+        .pricing-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(56, 189, 248, 0.45);
+        }
+
+        .pricing-card.featured {
+            border: 1.5px solid rgba(99, 102, 241, 0.75);
+            background: linear-gradient(160deg, rgba(30, 41, 59, 0.96), rgba(15, 23, 42, 0.99));
+            box-shadow: 0 30px 70px -20px rgba(79, 70, 229, 0.55);
+        }
+
+        .pricing-card.featured::before {
             content: "";
             position: absolute;
             inset: -2px;
-            background: linear-gradient(120deg, transparent 30%, rgba(99, 102, 241, 0.2), transparent 70%);
+            background: linear-gradient(120deg, transparent 30%, rgba(56, 189, 248, 0.22), transparent 70%);
             transform: translateX(-100%);
-            animation: shimmer 5s infinite;
+            animation: shimmer 4.5s infinite;
             pointer-events: none;
         }
 
@@ -573,17 +634,32 @@
         .discount-ribbon {
             display: inline-flex;
             align-items: center;
-            gap: 0.45rem;
+            justify-content: center;
+            gap: 0.4rem;
             background: linear-gradient(135deg, #f43f5e, #e11d48);
             color: #fff;
             font-weight: 800;
-            font-size: 0.82rem;
-            letter-spacing: 0.05em;
-            padding: 0.42rem 1rem;
+            font-size: 0.74rem;
+            letter-spacing: 0.06em;
+            padding: 0.35rem 0.9rem;
             border-radius: 999px;
             box-shadow: 0 8px 22px -4px rgba(244, 63, 94, 0.65);
-            margin-bottom: 1.15rem;
+            margin: 0 auto 1rem;
             animation: bounceSoft 2.4s ease-in-out infinite;
+        }
+
+        .tier-badge {
+            display: inline-block;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            padding: 0.32rem 0.85rem;
+            border-radius: 999px;
+            background: rgba(14, 165, 233, 0.14);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            margin: 0 auto 1rem;
         }
 
         @keyframes bounceSoft {
@@ -592,42 +668,43 @@
         }
 
         .price-old {
-            font-size: 1.25rem;
+            font-size: 1rem;
             color: #94a3b8;
             text-decoration: line-through;
             font-weight: 600;
         }
 
         .price-now {
-            font-size: clamp(2.5rem, 5vw, 3.4rem);
+            font-size: clamp(1.9rem, 3.2vw, 2.5rem);
             font-weight: 900;
             letter-spacing: -0.03em;
-            background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 100%);
+            background: linear-gradient(135deg, #ffffff 0%, #38bdf8 100%);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            margin: 0.25rem 0 0.4rem;
+            margin: 0.2rem 0 0.35rem;
         }
 
         .price-note {
             color: #34d399;
-            font-size: 0.9rem;
+            font-size: 0.82rem;
             font-weight: 600;
-            margin-bottom: 1.6rem;
+            margin-bottom: 1.2rem;
         }
 
         .pricing-features {
             text-align: left;
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0.75rem 1.25rem;
-            margin: 1.6rem 0 2rem;
-            padding: 1.35rem;
-            border-radius: 18px;
+            grid-template-columns: 1fr;
+            gap: 0.65rem;
+            margin: 0 0 1.6rem;
+            padding: 1.15rem;
+            border-radius: 16px;
             background: rgba(255, 255, 255, 0.03);
             border: 1px solid var(--card-border);
             list-style: none;
-            font-size: 0.9rem;
+            font-size: 0.87rem;
+            flex-grow: 1;
         }
 
         .pricing-features li {
@@ -635,6 +712,19 @@
             align-items: center;
             gap: 0.55rem;
             color: #e2e8f0;
+        }
+
+        .addons-bar {
+            margin-top: 2rem;
+            background: rgba(17, 25, 43, 0.72);
+            border: 1px dashed rgba(56, 189, 248, 0.35);
+            border-radius: 20px;
+            padding: 1.35rem 1.75rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
         }
 
         /* Testimonials */
@@ -949,8 +1039,15 @@
                 Aplikasi presensi siswa berbasis QR Code lengkap dengan validasi jadwal otomatis, portal guru &amp; wali kelas, export jadwal PDF berwarna, serta berbagi jaringan lokal Wi-Fi maupun publik via Cloudflare Tunnel.
             </p>
             <div class="hero-actions">
-                <a href="#harga" class="btn btn-primary">Ambil Promo Rp 750.000</a>
-                <a href="#fitur" class="btn btn-outline">Lihat Fitur Unggulan</a>
+                <a href="#harga" class="btn btn-primary">Lihat Paket Pembelian</a>
+                <a href="#fitur" class="btn btn-outline">Eksplorasi Arsitektur</a>
+            </div>
+            <div class="it-stack-bar">
+                <span class="it-chip">PHP 8.x Engine</span>
+                <span class="it-chip">MySQL / MariaDB</span>
+                <span class="it-chip">C# Windows Runtime</span>
+                <span class="it-chip">Android QR APK</span>
+                <span class="it-chip">Cloudflare Tunnel</span>
             </div>
             <div class="hero-stats">
                 <div>
@@ -1143,35 +1240,90 @@
 <section id="harga">
     <div class="container">
         <div class="section-head reveal">
-            <span class="section-kicker">Penawaran Terbatas</span>
-            <h2>Investasi Sekali Bayar untuk Sekolah Anda</h2>
-            <p>Miliki lisensi penuh E-Presensi QR tanpa biaya berlangganan bulanan atau tahunan.</p>
+            <span class="section-kicker">Paket Lisensi &amp; Implementasi</span>
+            <h2>Pilih Paket Terbaik untuk Sekolah Anda</h2>
+            <p>Investasi sekali bayar tanpa biaya langganan bulanan. Siap jalan offline di PC/laptop maupun terhubung jaringan sekolah.</p>
         </div>
 
-        <div class="pricing-wrap reveal">
+        <div class="pricing-grid reveal">
+            <!-- Paket Basic -->
             <div class="pricing-card">
-                <div class="discount-ribbon">DISKON 50% &middot; PROMO TERBATAS</div>
-                <h3 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 0.6rem;">Lisensi Penuh E-Presensi QR</h3>
-                <div class="price-old">Rp 1.500.000</div>
+                <span class="tier-badge">TIER 01 &middot; BASIC</span>
+                <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 0.5rem;">Lisensi Mandiri</h3>
+                <div class="price-old">Rp 1.000.000</div>
                 <div class="price-now">Rp 750.000</div>
-                <div class="price-note">Sekali Bayar &middot; Pakai Selamanya (Tanpa Biaya Bulanan)</div>
+                <div class="price-note">Sekali Bayar &middot; Instalasi Mandiri</div>
 
                 <ul class="pricing-features">
-                    <li><span class="check-ico">&check;</span>Aplikasi Desktop Windows (.exe)</li>
-                    <li><span class="check-ico">&check;</span>Aplikasi Scanner Android (APK)</li>
-                    <li><span class="check-ico">&check;</span>Source Web PHP &amp; Database SQL</li>
+                    <li><span class="check-ico">&check;</span>Installer Desktop Windows (.exe)</li>
+                    <li><span class="check-ico">&check;</span>Tools Inject Prasyarat (VC++ &amp; Tunnel)</li>
+                    <li><span class="check-ico">&check;</span>Aplikasi Web PHP &amp; Database SQL</li>
                     <li><span class="check-ico">&check;</span>Unlimited Siswa, Guru &amp; Kelas</li>
-                    <li><span class="check-ico">&check;</span>Export Jadwal &amp; Laporan PDF</li>
-                    <li><span class="check-ico">&check;</span>Berbagi Wi-Fi &amp; Cloudflare Tunnel</li>
+                    <li><span class="check-ico">&check;</span>Jadwal Otomatis JP &amp; Export PDF</li>
+                    <li><span class="check-ico">&check;</span>Panduan Instalasi Lengkap</li>
                 </ul>
 
-                <a href="https://wa.me/6285766751033?text=Halo%20Admin%2C%20saya%20tertarik%20membeli%20E-Presensi%20QR%20harga%20promo%20Rp%20750.000" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; padding: 0.95rem 1.5rem; font-size: 1rem;">
-                    Pesan Sekarang via WhatsApp &rarr;
+                <a href="https://wa.me/6285766751033?text=Halo%20Tuba%20IT%20Solution%2C%20saya%20ingin%20memesan%20E-Presensi%20QR%20*Paket%20Basic%20(Rp%20750.000)*" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width: 100%; padding: 0.85rem 1.2rem;">
+                    Pesan Paket Basic &rarr;
                 </a>
-                <p style="color: var(--text-muted); font-size: 0.78rem; margin-top: 0.85rem;">
-                    *Ganti nomor WhatsApp pada tombol di atas sebelum upload ke GitHub Pages.
-                </p>
             </div>
+
+            <!-- Paket Standar / Pro -->
+            <div class="pricing-card featured">
+                <div class="discount-ribbon">PALING LARIS &middot; REKOMENDASI</div>
+                <h3 style="font-size: 1.28rem; font-weight: 800; margin-bottom: 0.5rem;">Paket Standar / Pro</h3>
+                <div class="price-old">Rp 1.750.000</div>
+                <div class="price-now">Rp 1.250.000</div>
+                <div class="price-note">Sekali Bayar &middot; Terima Beres Siap Pakai</div>
+
+                <ul class="pricing-features">
+                    <li><span class="check-ico">&check;</span>Semua Fitur Paket Basic</li>
+                    <li><span class="check-ico">&check;</span>Aplikasi Scanner Android (APK)</li>
+                    <li><span class="check-ico">&check;</span>Setup Remote via AnyDesk / TeamViewer</li>
+                    <li><span class="check-ico">&check;</span>Custom Logo &amp; Kop Identitas Sekolah</li>
+                    <li><span class="check-ico">&check;</span>Setting Jadwal Awal &amp; Training Singkat</li>
+                    <li><span class="check-ico">&check;</span>Prioritas Support Teknis 3 Bulan</li>
+                </ul>
+
+                <a href="https://wa.me/6285766751033?text=Halo%20Tuba%20IT%20Solution%2C%20saya%20ingin%20memesan%20E-Presensi%20QR%20*Paket%20Pro%20Terima%20Beres%20(Rp%201.250.000)*" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; padding: 0.9rem 1.2rem;">
+                    Ambil Paket Pro Sekarang &rarr;
+                </a>
+            </div>
+
+            <!-- Paket Custom / Full Source -->
+            <div class="pricing-card">
+                <span class="tier-badge">TIER 03 &middot; ENTERPRISE</span>
+                <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 0.5rem;">Custom / Full Source</h3>
+                <div class="price-old">Rp 4.500.000</div>
+                <div class="price-now">Rp 3.500.000</div>
+                <div class="price-note">Full Source Code &middot; Multi-Unit / Yayasan</div>
+
+                <ul class="pricing-features">
+                    <li><span class="check-ico">&check;</span>Full Source Web PHP, C# Desktop &amp; Android</li>
+                    <li><span class="check-ico">&check;</span>Bebas Modifikasi &amp; Tanpa Batas Cabang</li>
+                    <li><span class="check-ico">&check;</span>Script Build Installer (.iss) &amp; APK</li>
+                    <li><span class="check-ico">&check;</span>Penyesuaian Alur / Fitur Khusus Sekolah</li>
+                    <li><span class="check-ico">&check;</span>Pendampingan Deploy Server Lokal / VPS</li>
+                    <li><span class="check-ico">&check;</span>Prioritas Konsultasi Developer</li>
+                </ul>
+
+                <a href="https://wa.me/6285766751033?text=Halo%20Tuba%20IT%20Solution%2C%20saya%20tertarik%20*Paket%20Custom%20%2F%20Full%20Source%20(Rp%203.500.000)*" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width: 100%; padding: 0.85rem 1.2rem;">
+                    Konsultasi Paket Custom &rarr;
+                </a>
+            </div>
+        </div>
+
+        <div class="addons-bar reveal">
+            <div>
+                <div style="font-weight: 800; font-size: 0.98rem; color: #f8fafc;">Layanan Tambahan Opsional</div>
+                <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.2rem;">
+                    Jasa Instalasi &amp; Training Operator/Guru: <strong style="color:#38bdf8;">Rp 350.000</strong> &nbsp;&bull;&nbsp;
+                    Maintenance &amp; Update Tahunan: <strong style="color:#34d399;">Rp 400.000 / tahun</strong>
+                </div>
+            </div>
+            <a href="https://wa.me/6285766751033?text=Halo%20Tuba%20IT%20Solution%2C%20saya%20ingin%20tanya%20demo%20dan%20layanan%20tambahan%20E-Presensi%20QR" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding: 0.65rem 1.25rem; font-size: 0.85rem;">
+                Tanya Demo via WhatsApp &rarr;
+            </a>
         </div>
     </div>
 </section>
@@ -1190,7 +1342,7 @@
             </div>
             <div class="faq-item">
                 <button class="faq-q" type="button">Apakah ada biaya langganan bulanan? <span>+</span></button>
-                <div class="faq-a">Tidak ada. Dengan harga promo Rp 750.000 (dari harga normal Rp 1.000.000, diskon 50%), Anda mendapatkan lisensi permanen sekali bayar.</div>
+                <div class="faq-a">Tidak ada. Tersedia paket sekali bayar mulai Rp 750.000 (Basic) hingga Rp 1.250.000 (Pro terima beres) untuk lisensi permanen.</div>
             </div>
             <div class="faq-item">
                 <button class="faq-q" type="button">Apakah data absensi aman dari akses luar? <span>+</span></button>
